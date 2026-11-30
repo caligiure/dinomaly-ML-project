@@ -10,6 +10,7 @@ from torchvision.datasets import ImageFolder
 import numpy as np
 import random
 import os
+import time
 from torch.utils.data import DataLoader, ConcatDataset
 
 from models.uad import ViTill, ViTillv2
@@ -62,8 +63,9 @@ def setup_seed(seed):
     torch.cuda.manual_seed_all(seed)
     np.random.seed(seed)
     random.seed(seed)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = False
+    torch.backends.cudnn.benchmark = True
+    torch.set_float32_matmul_precision('high')
 
 
 def train(item_list):
@@ -92,8 +94,10 @@ def train(item_list):
         test_data_list.append(test_data)
 
     train_data = ConcatDataset(train_data_list)
-    train_dataloader = torch.utils.data.DataLoader(train_data, batch_size=batch_size, shuffle=True, num_workers=4,
-                                                   drop_last=True)
+    train_dataloader = torch.utils.data.DataLoader(
+       train_data, batch_size=batch_size, shuffle=True,
+       num_workers=8, pin_memory=True, persistent_workers=True, drop_last=True
+   )
     # test_dataloader_list = [torch.utils.data.DataLoader(test_data, batch_size=batch_size, shuffle=False, num_workers=4)
     #                         for test_data in test_data_list]
 
@@ -155,38 +159,39 @@ def train(item_list):
     print_fn('train image number:{}'.format(len(train_data)))
 
     it = 0
+    start_time = time.time()
     for epoch in range(int(np.ceil(total_iters / len(train_dataloader)))):
         model.train()
 
         loss_list = []
         for img, label in train_dataloader:
-            img = img.to(device)
-            label = label.to(device)
+            img = img.to(device, non_blocking=True)
+            label = label.to(device, non_blocking=True)
 
-            en, de = model(img)
-
+            with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+                en, de = model(img)
             p_final = 0.9
             p = min(p_final * it / 1000, p_final)
-            loss = global_cosine_hm_percent(en, de, p=p, factor=0.1)
+            loss = global_cosine_hm_percent([e.float() for e in en], [d.float() for d in de], p=p, factor=0.1)
             # loss = global_cosine(en, de)
 
-            optimizer.zero_grad()
+            optimizer.zero_grad(set_to_none=True)
             loss.backward()
-            nn.utils.clip_grad_norm(trainable.parameters(), max_norm=0.1)
+            nn.utils.clip_grad_norm_(trainable.parameters(), max_norm=0.1)
 
             optimizer.step()
             loss_list.append(loss.item())
             lr_scheduler.step()
 
             if (it + 1) % 5000 == 0:
-                # torch.save(model.state_dict(), os.path.join(args.save_dir, args.save_name, 'model.pth'))
+                torch.save(model.state_dict(), os.path.join(args.save_dir, args.save_name, f'model_iter{it+1}.pth'))
 
                 auroc_sp_list, ap_sp_list, f1_sp_list = [], [], []
                 auroc_px_list, ap_px_list, f1_px_list, aupro_px_list = [], [], [], []
 
                 for item, test_data in zip(item_list, test_data_list):
                     test_dataloader = torch.utils.data.DataLoader(test_data, batch_size=batch_size, shuffle=False,
-                                                                  num_workers=4)
+                                                                  num_workers=4, pin_memory=True)
                     results = evaluation_batch(model, test_dataloader, device, max_ratio=0.01, resize_mask=256)
                     auroc_sp, ap_sp, f1_sp, auroc_px, ap_px, f1_px, aupro_px = results
 
@@ -213,16 +218,19 @@ def train(item_list):
             if it == total_iters:
                 break
             if (it + 1) % 100 == 0:
-                print_fn('iter [{}/{}], loss:{:.4f}'.format(it, total_iters, np.mean(loss_list)))
+                elapsed = time.time() - start_time
+                eta = (elapsed / it) * (total_iters - it)
+                print_fn('iter [{}/{}], loss:{:.4f} | elapsed: {:.1f}m | ETA: {:.1f}m'.format(
+                    it, total_iters, np.mean(loss_list), elapsed / 60, eta / 60))
                 loss_list = []
 
-    # torch.save(model.state_dict(), os.path.join(args.save_dir, args.save_name, 'model.pth'))
-
+    torch.save(model.state_dict(), os.path.join(args.save_dir, args.save_name, 'model.pth'))
+    print_fn('Training completato in {:.2f} minuti.'.format((time.time() - start_time) / 60))
     return
 
 
 if __name__ == '__main__':
-    os.environ['CUDA_LAUNCH_BLOCKING'] = "1"
+    # os.environ['CUDA_LAUNCH_BLOCKING'] = "1"
     import argparse
 
     parser = argparse.ArgumentParser(description='')
