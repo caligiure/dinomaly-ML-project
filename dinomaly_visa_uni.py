@@ -1,8 +1,3 @@
-# This is a sample Python script.
-
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
-
 import torch
 import torch.nn as nn
 from dataset import get_data_transforms, get_strong_transforms
@@ -66,6 +61,8 @@ def setup_seed(seed):
     torch.backends.cudnn.deterministic = False
     torch.backends.cudnn.benchmark = True
     torch.set_float32_matmul_precision('high')
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
 
 
 def train(item_list):
@@ -75,6 +72,9 @@ def train(item_list):
     batch_size = 16
     image_size = 448
     crop_size = 392
+
+    num_workers = min(8, os.cpu_count() or 2)
+    test_num_workers = min(4, num_workers)
 
     data_transform, gt_transform = get_data_transforms(image_size, crop_size)
 
@@ -95,11 +95,14 @@ def train(item_list):
 
     train_data = ConcatDataset(train_data_list)
     train_dataloader = torch.utils.data.DataLoader(
-       train_data, batch_size=batch_size, shuffle=True,
-       num_workers=8, pin_memory=True, persistent_workers=True, drop_last=True
-   )
-    # test_dataloader_list = [torch.utils.data.DataLoader(test_data, batch_size=batch_size, shuffle=False, num_workers=4)
-    #                         for test_data in test_data_list]
+        train_data,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=num_workers,
+        pin_memory=True,
+        persistent_workers=(num_workers > 0),
+        drop_last=True
+    )
 
     # encoder_name = 'dinov2reg_vit_small_14'
     encoder_name = 'dinov2reg_vit_base_14'
@@ -122,7 +125,7 @@ def train(item_list):
         embed_dim, num_heads = 1024, 16
         target_layers = [4, 6, 8, 10, 12, 14, 16, 18]
     else:
-        raise "Architecture not in small, base, large."
+        raise ValueError("Architecture not in small, base, large.")
 
     bottleneck = []
     decoder = []
@@ -156,7 +159,7 @@ def train(item_list):
     lr_scheduler = WarmCosineScheduler(optimizer, base_value=2e-3, final_value=2e-4, total_iters=total_iters,
                                        warmup_iters=100)
 
-    print_fn('train image number:{}'.format(len(train_data)))
+    print_fn('train image number:{} | num_workers:{}'.format(len(train_data), num_workers))
 
     it = 0
     start_time = time.time()
@@ -168,12 +171,15 @@ def train(item_list):
             img = img.to(device, non_blocking=True)
             label = label.to(device, non_blocking=True)
 
-            with torch.amp.autocast('cuda', dtype=torch.bfloat16):
-                en, de = model(img)
+            en, de = model(img)
             p_final = 0.9
             p = min(p_final * it / 1000, p_final)
-            loss = global_cosine_hm_percent([e.float() for e in en], [d.float() for d in de], p=p, factor=0.1)
+            loss = global_cosine_hm_percent(en, de, p=p, factor=0.1)
             # loss = global_cosine(en, de)
+
+            if not torch.isfinite(loss):
+                print_fn('ATTENZIONE: loss non finita ({}) a iter {}. Arresto immediato.'.format(loss.item(), it))
+                return
 
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -190,8 +196,13 @@ def train(item_list):
                 auroc_px_list, ap_px_list, f1_px_list, aupro_px_list = [], [], [], []
 
                 for item, test_data in zip(item_list, test_data_list):
-                    test_dataloader = torch.utils.data.DataLoader(test_data, batch_size=batch_size, shuffle=False,
-                                                                  num_workers=4, pin_memory=True)
+                    test_dataloader = torch.utils.data.DataLoader(
+                        test_data,
+                        batch_size=batch_size,
+                        shuffle=False,
+                        num_workers=test_num_workers,
+                        pin_memory=True
+                    )
                     results = evaluation_batch(model, test_dataloader, device, max_ratio=0.01, resize_mask=256)
                     auroc_sp, ap_sp, f1_sp, auroc_px, ap_px, f1_px, aupro_px = results
 
