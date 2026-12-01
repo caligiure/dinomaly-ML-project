@@ -648,7 +648,7 @@ def visualize_loco(model, dataloader, device, _class_='None', save_name='save'):
     return
 
 
-def compute_pro(masks: ndarray, amaps: ndarray, num_th: int = 200) -> None:
+def compute_pro(masks: ndarray, amaps: ndarray, num_th: int = 200) -> float:
     """Compute the area under the curve of per-region overlaping (PRO) and 0 to 0.3 FPR
     Args:
         category (str): Category of product
@@ -665,8 +665,8 @@ def compute_pro(masks: ndarray, amaps: ndarray, num_th: int = 200) -> None:
     assert set(masks.flatten()) == {0, 1}, "set(masks.flatten()) must be {0, 1}"
     assert isinstance(num_th, int), "type(num_th) must be int"
 
-    df = pd.DataFrame([], columns=["pro", "fpr", "threshold"])
-    binary_amaps = np.zeros_like(amaps, dtype=np.bool)
+    rows = []
+    binary_amaps = np.zeros_like(amaps, dtype=bool)
 
     min_th = amaps.min()
     max_th = amaps.max()
@@ -688,10 +688,12 @@ def compute_pro(masks: ndarray, amaps: ndarray, num_th: int = 200) -> None:
         fp_pixels = np.logical_and(inverse_masks, binary_amaps).sum()
         fpr = fp_pixels / inverse_masks.sum()
 
-        df = df.append({"pro": mean(pros), "fpr": fpr, "threshold": th}, ignore_index=True)
+        rows.append({"pro": mean(pros), "fpr": fpr, "threshold": th})
+
+    df = pd.DataFrame(rows, columns=["pro", "fpr", "threshold"])
 
     # Normalize FPR from 0 ~ 1 to 0 ~ 0.3
-    df = df[df["fpr"] < 0.3]
+    df = df[df["fpr"] < 0.3].copy()
     df["fpr"] = df["fpr"] / df["fpr"].max()
 
     pro_auc = auc(df["fpr"], df["pro"])
