@@ -1,6 +1,5 @@
 import json
 import math
-import threading
 import torch
 import torch.nn as nn
 from dataset import get_data_transforms, get_strong_transforms
@@ -36,12 +35,6 @@ try:
     HAS_PYNVML = True
 except ImportError:
     HAS_PYNVML = False
-
-try:
-    from codecarbon import EmissionsTracker, OfflineEmissionsTracker
-    HAS_CODECARBON = True
-except ImportError:
-    HAS_CODECARBON = False
 
 warnings.filterwarnings("ignore")
 
@@ -151,18 +144,16 @@ def _resolve_nvml_index(logical_idx=0):
 
 class GPUEnergyMonitor:
     """
-    Campiona in background la potenza istantanea della GPU via pynvml e integra
-    l'energia (J / Wh) distinguendo tra fase di training e fase di valutazione.
+    Monitor energetico GPU single-thread (senza thread secondari) basato solo su pynvml.
+    Campiona periodicamente la potenza istantanea sul thread principale e integra
+    l'energia (J / Wh) separando fase di training e fase di valutazione.
     """
-    def __init__(self, device_index=0, interval=0.5):
+    def __init__(self, device_index=0, interval=2.0):
         self.device_index = _resolve_nvml_index(device_index)
-        self.interval = max(0.1, float(interval))
+        self.interval = max(0.5, float(interval))
         self.available = False
         self.gpu_name = "N/A"
         self.handle = None
-        self._stop_event = threading.Event()
-        self._lock = threading.Lock()
-        self._thread = None
         self._phase = "train"
         self._last_time = None
         self._last_power_w = None
@@ -180,15 +171,12 @@ class GPUEnergyMonitor:
             self.handle = pynvml.nvmlDeviceGetHandleByIndex(self.device_index)
             raw_name = pynvml.nvmlDeviceGetName(self.handle)
             self.gpu_name = raw_name.decode("utf-8") if isinstance(raw_name, bytes) else str(raw_name)
-            # Verifica immediata che il sensore di potenza sia supportato
             p_w = pynvml.nvmlDeviceGetPowerUsage(self.handle) / 1000.0
             self._last_power_w = p_w
             self.peak_power_w = p_w
             self._last_time = time.perf_counter()
+            self.sample_count = 1
             self.available = True
-            self._stop_event.clear()
-            self._thread = threading.Thread(target=self._poll_loop, daemon=True)
-            self._thread.start()
             return True
         except Exception:
             self.available = False
@@ -198,50 +186,44 @@ class GPUEnergyMonitor:
                 pass
             return False
 
-    def _sample_once(self):
+    def sample(self, force=False):
+        if not self.available:
+            return
         now = time.perf_counter()
+        if not force and (now - self._last_time) < self.interval:
+            return
         try:
             power_w = pynvml.nvmlDeviceGetPowerUsage(self.handle) / 1000.0
         except Exception:
             return
-        with self._lock:
-            dt = now - self._last_time
-            if dt > 0:
-                avg_p = 0.5 * (self._last_power_w + power_w) if self._last_power_w is not None else power_w
-                self.phase_energy_j[self._phase] += avg_p * dt
-                self.phase_time_s[self._phase] += dt
-            self._last_time = now
-            self._last_power_w = power_w
-            if power_w > self.peak_power_w:
-                self.peak_power_w = power_w
-            self.sample_count += 1
-
-    def _poll_loop(self):
-        while not self._stop_event.wait(self.interval):
-            self._sample_once()
+        dt = now - self._last_time
+        if dt > 0:
+            avg_p = 0.5 * (self._last_power_w + power_w) if self._last_power_w is not None else power_w
+            self.phase_energy_j[self._phase] += avg_p * dt
+            self.phase_time_s[self._phase] += dt
+        self._last_time = now
+        self._last_power_w = power_w
+        if power_w > self.peak_power_w:
+            self.peak_power_w = power_w
+        self.sample_count += 1
 
     def set_phase(self, phase):
         if not self.available or phase not in self.phase_energy_j:
             return
         if torch.cuda.is_available():
             torch.cuda.synchronize()
-        self._sample_once()
-        with self._lock:
-            self._phase = phase
+        self.sample(force=True)
+        self._phase = phase
 
     def current_power_w(self):
-        with self._lock:
-            return self._last_power_w
+        return self._last_power_w
 
     def stop(self):
         if not self.available:
             return None
         if torch.cuda.is_available():
             torch.cuda.synchronize()
-        self._stop_event.set()
-        if self._thread is not None:
-            self._thread.join(timeout=2.0)
-        self._sample_once()
+        self.sample(force=True)
         try:
             pynvml.nvmlShutdown()
         except Exception:
@@ -258,6 +240,7 @@ class GPUEnergyMonitor:
         return {
             "gpu_name": self.gpu_name,
             "samples": self.sample_count,
+            "interval_s": self.interval,
             "total_time_s": round(total_s, 2),
             "train_time_s": round(train_s, 2),
             "eval_time_s": round(eval_s, 2),
@@ -272,66 +255,6 @@ class GPUEnergyMonitor:
             "gpu_eval_avg_power_w": round(eval_j / eval_s, 2) if eval_s > 0 else 0.0,
             "gpu_peak_power_w": round(self.peak_power_w, 2),
         }
-
-
-def start_codecarbon_tracker(project_name, output_dir, country_iso_code=None):
-    """Avvia CodeCarbon (online con fallback automatico a offline se necessario)."""
-    if not HAS_CODECARBON:
-        return None, "disabled (codecarbon non installato)"
-    os.makedirs(output_dir, exist_ok=True)
-    common_kwargs = dict(
-        project_name=project_name,
-        output_dir=output_dir,
-        output_file="codecarbon_emissions.csv",
-        measure_power_secs=5,
-        save_to_file=True,
-        log_level="error",
-    )
-    if country_iso_code:
-        try:
-            tracker = OfflineEmissionsTracker(country_iso_code=country_iso_code, **common_kwargs)
-            tracker.start()
-            return tracker, f"offline ({country_iso_code})"
-        except Exception as e:
-            return None, f"errore offline ({e})"
-
-    try:
-        tracker = EmissionsTracker(**common_kwargs)
-        tracker.start()
-        return tracker, "online"
-    except Exception:
-        try:
-            tracker = OfflineEmissionsTracker(country_iso_code="ITA", **common_kwargs)
-            tracker.start()
-            return tracker, "offline fallback (ITA)"
-        except Exception as e:
-            return None, f"errore ({e})"
-
-
-def stop_codecarbon_tracker(tracker):
-    """Arresta CodeCarbon e restituisce un dizionario pulito con energia e gCO2eq."""
-    if tracker is None:
-        return None
-    try:
-        emissions_kg = tracker.stop()
-        data = getattr(tracker, "final_emissions_data", None)
-        total_kwh = getattr(data, "energy_consumed", None)
-        gpu_kwh = getattr(data, "gpu_energy", None)
-        cpu_kwh = getattr(data, "cpu_energy", None)
-        ram_kwh = getattr(data, "ram_energy", None)
-        country = getattr(data, "country_name", None)
-        iso = getattr(data, "country_iso_code", None)
-        return {
-            "emissions_g_co2eq": round(emissions_kg * 1000.0, 4) if emissions_kg is not None else None,
-            "total_wh": round(total_kwh * 1000.0, 4) if total_kwh is not None else None,
-            "gpu_wh": round(gpu_kwh * 1000.0, 4) if gpu_kwh is not None else None,
-            "cpu_wh_est": round(cpu_kwh * 1000.0, 4) if cpu_kwh is not None else None,
-            "ram_wh_est": round(ram_kwh * 1000.0, 4) if ram_kwh is not None else None,
-            "country": country,
-            "country_iso_code": iso,
-        }
-    except Exception as e:
-        return {"error": str(e)}
 
 
 def get_logger(name, save_path=None, level='INFO'):
@@ -378,7 +301,7 @@ def train(item_list):
     save_path = os.path.join(args.save_dir, args.save_name)
     os.makedirs(save_path, exist_ok=True)
 
-    num_workers = min(8, os.cpu_count() or 2)
+    num_workers = args.num_workers if args.num_workers is not None else min(8, os.cpu_count() or 2)
     test_num_workers = min(4, num_workers)
 
     data_transform, gt_transform = get_data_transforms(image_size, crop_size)
@@ -483,30 +406,21 @@ def train(item_list):
 
     print_fn('train image number:{} | num_workers:{}'.format(len(train_data), num_workers))
 
-    # --- Avvio monitoraggio energetico (pynvml + CodeCarbon) ---
+    # --- Avvio monitoraggio energetico (solo pynvml, sincrono sul thread principale) ---
     gpu_monitor = None
-    cc_tracker = None
-    if not args.disable_energy:
-        if torch.cuda.is_available():
-            torch.cuda.reset_peak_memory_stats()
-            gpu_monitor = GPUEnergyMonitor(
-                device_index=torch.cuda.current_device(),
-                interval=args.energy_interval
-            )
-            if gpu_monitor.start():
-                print_fn(
-                    f"[Energy] pynvml attivo su {gpu_monitor.gpu_name} "
-                    f"(campionamento ogni {args.energy_interval}s)"
-                )
-            else:
-                print_fn("[Energy] pynvml non disponibile o sensore potenza non supportato.")
-
-        cc_tracker, cc_status = start_codecarbon_tracker(
-            project_name=args.save_name,
-            output_dir=save_path,
-            country_iso_code=args.country_iso_code
+    if not args.disable_energy and torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
+        gpu_monitor = GPUEnergyMonitor(
+            device_index=torch.cuda.current_device(),
+            interval=args.energy_interval
         )
-        print_fn(f"[Energy] CodeCarbon: {cc_status}")
+        if gpu_monitor.start():
+            print_fn(
+                f"[Energy] pynvml attivo (single-thread) su {gpu_monitor.gpu_name} "
+                f"| intervallo: {args.energy_interval}s | fattore CO2: {args.carbon_intensity} gCO2eq/kWh"
+            )
+        else:
+            print_fn("[Energy] pynvml non disponibile o sensore potenza non supportato.")
 
     it = 0
     start_time = time.time()
@@ -537,6 +451,9 @@ def train(item_list):
                 optimizer.step()
                 loss_list.append(loss.item())
                 lr_scheduler.step()
+
+                if gpu_monitor is not None:
+                    gpu_monitor.sample()
 
                 if (it + 1) % 5000 == 0:
                     if gpu_monitor is not None:
@@ -569,6 +486,9 @@ def train(item_list):
                         print_fn(
                             '{}: I-Auroc:{:.4f}, I-AP:{:.4f}, I-F1:{:.4f}, P-AUROC:{:.4f}, P-AP:{:.4f}, P-F1:{:.4f}, P-AUPRO:{:.4f}'.format(
                                 item, auroc_sp, ap_sp, f1_sp, auroc_px, ap_px, f1_px, aupro_px))
+
+                        if gpu_monitor is not None:
+                            gpu_monitor.sample(force=True)
 
                     print_fn(
                         'Mean: I-Auroc:{:.4f}, I-AP:{:.4f}, I-F1:{:.4f}, P-AUROC:{:.4f}, P-AP:{:.4f}, P-F1:{:.4f}, P-AUPRO:{:.4f}'.format(
@@ -607,9 +527,21 @@ def train(item_list):
                 if torch.cuda.is_available() else 0.0
             )
             gpu_stats = gpu_monitor.stop() if gpu_monitor is not None else None
-            cc_stats = stop_codecarbon_tracker(cc_tracker)
-
             images_processed = it * batch_size
+
+            if gpu_stats is not None:
+                if images_processed > 0:
+                    gpu_stats["gpu_train_mj_per_img"] = round(
+                        (gpu_stats["gpu_train_j"] * 1000.0) / images_processed, 3
+                    )
+                gpu_stats["carbon_intensity_g_per_kwh"] = args.carbon_intensity
+                gpu_stats["gpu_total_g_co2eq"] = round(
+                    (gpu_stats["gpu_total_wh"] / 1000.0) * args.carbon_intensity, 4
+                )
+                gpu_stats["gpu_train_g_co2eq"] = round(
+                    (gpu_stats["gpu_train_wh"] / 1000.0) * args.carbon_intensity, 4
+                )
+
             summary = {
                 "save_name": args.save_name,
                 "completed": completed,
@@ -622,13 +554,7 @@ def train(item_list):
                 "wall_time_min": round(total_wall_s / 60.0, 2),
                 "peak_vram_mb": peak_vram_mb,
                 "pynvml_gpu": gpu_stats,
-                "codecarbon": cc_stats,
             }
-
-            if gpu_stats is not None and images_processed > 0:
-                gpu_stats["gpu_train_mj_per_img"] = round(
-                    (gpu_stats["gpu_train_j"] * 1000.0) / images_processed, 3
-                )
 
             print_fn("========== RIEPILOGO ENERGETICO (GREEN ML) ==========")
             print_fn(f"Peak VRAM: {peak_vram_mb:.1f} MB | Iterazioni completate: {it}/{total_iters}")
@@ -644,14 +570,12 @@ def train(item_list):
                     f"Picco: {gpu_stats['gpu_peak_power_w']:.1f} W) | "
                     f"Energia/img train: {gpu_stats.get('gpu_train_mj_per_img', 0.0):.2f} mJ"
                 )
-            if cc_stats is not None and "error" not in cc_stats:
                 print_fn(
-                    f"[CodeCarbon] Energia tot. stimata: {cc_stats['total_wh']} Wh "
-                    f"(GPU: {cc_stats['gpu_wh']} Wh, CPU est.: {cc_stats['cpu_wh_est']} Wh, RAM est.: {cc_stats['ram_wh_est']} Wh) | "
-                    f"Emissioni: {cc_stats['emissions_g_co2eq']} gCO2eq ({cc_stats['country']})"
+                    f"[CO2eq GPU @ {args.carbon_intensity} gCO2eq/kWh] "
+                    f"Totale: {gpu_stats['gpu_total_g_co2eq']:.2f} gCO2eq "
+                    f"(Solo train: {gpu_stats['gpu_train_g_co2eq']:.2f} gCO2eq) | "
+                    f"Campioni NVML: {gpu_stats['samples']}"
                 )
-            elif cc_stats is not None:
-                print_fn(f"[CodeCarbon] Errore nella lettura finale: {cc_stats['error']}")
 
             summary_file = os.path.join(save_path, "energy_summary.json")
             with open(summary_file, "w", encoding="utf-8") as f:
@@ -672,12 +596,14 @@ if __name__ == '__main__':
                         help='Dimensione k del blocco k x k di patch da mascherare (default: 2)')
     parser.add_argument('--drop_prob', type=float, default=0.2,
                         help='Probabilita di dropout nel bottleneck (default: 0.2)')
-    parser.add_argument('--energy_interval', type=float, default=0.5,
-                        help='Intervallo di campionamento pynvml in secondi (default: 0.5)')
-    parser.add_argument('--country_iso_code', type=str, default=None,
-                        help='Codice ISO-3 opzionale per CodeCarbon offline (es. ITA)')
+    parser.add_argument('--energy_interval', type=float, default=2.0,
+                        help='Intervallo minimo di campionamento pynvml in secondi (default: 2.0)')
+    parser.add_argument('--carbon_intensity', type=float, default=257.0,
+                        help='Fattore di emissione rete elettrica in gCO2eq/kWh (default: 257.0, Italia)')
+    parser.add_argument('--num_workers', type=int, default=None,
+                        help='Numero worker DataLoader (se omesso, automatico fino a 8)')
     parser.add_argument('--disable_energy', action='store_true',
-                        help='Disabilita il monitoraggio energetico (pynvml + CodeCarbon)')
+                        help='Disabilita il monitoraggio energetico pynvml')
     args = parser.parse_args()
 
     if args.save_name is None:
