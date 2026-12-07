@@ -14,7 +14,6 @@ backbones/weights/
 
 # Output grezzi di training e log temporanei
 saved_results/
-training_log.txt
 *.log
 
 # Ambienti virtuali e file di sistema / IDE

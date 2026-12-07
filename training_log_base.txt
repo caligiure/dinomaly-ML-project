@@ -1,0 +1,145 @@
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/block.py:38: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/calig/deep_learning_project/venv_dinomaly/lib/python3.14/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+cuda:0
+train image number:8659 | num_workers:8
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/block.py:38: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/calig/deep_learning_project/venv_dinomaly/lib/python3.14/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+iter [99/10000], loss:0.2602 | elapsed: 0.9m | ETA: 92.9m
+iter [199/10000], loss:0.0966 | elapsed: 1.8m | ETA: 88.4m
+iter [299/10000], loss:0.0746 | elapsed: 2.7m | ETA: 86.8m
+iter [399/10000], loss:0.0667 | elapsed: 3.6m | ETA: 85.7m
+iter [499/10000], loss:0.0625 | elapsed: 4.5m | ETA: 84.8m
+iter [599/10000], loss:0.0592 | elapsed: 5.3m | ETA: 83.9m
+iter [699/10000], loss:0.0564 | elapsed: 6.2m | ETA: 83.0m
+iter [799/10000], loss:0.0551 | elapsed: 7.1m | ETA: 82.0m
+iter [899/10000], loss:0.0539 | elapsed: 8.0m | ETA: 81.1m
+iter [999/10000], loss:0.0525 | elapsed: 8.9m | ETA: 80.2m
+iter [1099/10000], loss:0.0506 | elapsed: 9.8m | ETA: 79.4m
+iter [1199/10000], loss:0.0506 | elapsed: 10.7m | ETA: 78.5m
+iter [1299/10000], loss:0.0507 | elapsed: 11.6m | ETA: 77.7m
+iter [1399/10000], loss:0.0500 | elapsed: 12.5m | ETA: 76.8m
+iter [1499/10000], loss:0.0499 | elapsed: 13.4m | ETA: 75.9m
+iter [1599/10000], loss:0.0501 | elapsed: 14.3m | ETA: 75.1m
+iter [1699/10000], loss:0.0495 | elapsed: 15.2m | ETA: 74.2m
+iter [1799/10000], loss:0.0489 | elapsed: 16.1m | ETA: 73.3m
+iter [1899/10000], loss:0.0491 | elapsed: 17.0m | ETA: 72.5m
+iter [1999/10000], loss:0.0486 | elapsed: 17.9m | ETA: 71.6m
+iter [2099/10000], loss:0.0484 | elapsed: 18.8m | ETA: 70.7m
+iter [2199/10000], loss:0.0475 | elapsed: 19.7m | ETA: 69.8m
+iter [2299/10000], loss:0.0474 | elapsed: 20.6m | ETA: 69.0m
+iter [2399/10000], loss:0.0477 | elapsed: 21.5m | ETA: 68.1m
+iter [2499/10000], loss:0.0474 | elapsed: 22.4m | ETA: 67.2m
+iter [2599/10000], loss:0.0473 | elapsed: 23.3m | ETA: 66.3m
+iter [2699/10000], loss:0.0468 | elapsed: 24.2m | ETA: 65.5m
+iter [2799/10000], loss:0.0464 | elapsed: 25.1m | ETA: 64.6m
+iter [2899/10000], loss:0.0466 | elapsed: 26.0m | ETA: 63.7m
+iter [2999/10000], loss:0.0460 | elapsed: 26.9m | ETA: 62.8m
+iter [3099/10000], loss:0.0461 | elapsed: 27.8m | ETA: 61.9m
+iter [3199/10000], loss:0.0456 | elapsed: 28.7m | ETA: 61.0m
+iter [3299/10000], loss:0.0447 | elapsed: 29.6m | ETA: 60.2m
+iter [3399/10000], loss:0.0452 | elapsed: 30.5m | ETA: 59.3m
+iter [3499/10000], loss:0.0452 | elapsed: 31.4m | ETA: 58.4m
+iter [3599/10000], loss:0.0452 | elapsed: 32.3m | ETA: 57.5m
+iter [3699/10000], loss:0.0451 | elapsed: 33.2m | ETA: 56.6m
+iter [3799/10000], loss:0.0438 | elapsed: 34.2m | ETA: 55.7m
+iter [3899/10000], loss:0.0446 | elapsed: 35.1m | ETA: 54.8m
+iter [3999/10000], loss:0.0443 | elapsed: 36.0m | ETA: 54.0m
+iter [4099/10000], loss:0.0442 | elapsed: 36.9m | ETA: 53.1m
+iter [4199/10000], loss:0.0446 | elapsed: 37.8m | ETA: 52.2m
+iter [4299/10000], loss:0.0438 | elapsed: 38.7m | ETA: 51.3m
+iter [4399/10000], loss:0.0439 | elapsed: 39.6m | ETA: 50.4m
+iter [4499/10000], loss:0.0434 | elapsed: 40.5m | ETA: 49.5m
+iter [4599/10000], loss:0.0434 | elapsed: 41.4m | ETA: 48.6m
+iter [4699/10000], loss:0.0433 | elapsed: 42.3m | ETA: 47.7m
+iter [4799/10000], loss:0.0434 | elapsed: 43.2m | ETA: 46.8m
+iter [4899/10000], loss:0.0433 | elapsed: 44.1m | ETA: 45.9m
+iter [4999/10000], loss:0.0428 | elapsed: 45.0m | ETA: 45.0m
+candle: I-Auroc:0.9817, I-AP:0.9824, I-F1:0.9286, P-AUROC:0.9937, P-AP:0.4215, P-F1:0.4762, P-AUPRO:0.9494
+capsules: I-Auroc:0.9845, I-AP:0.9889, I-F1:0.9655, P-AUROC:0.9959, P-AP:0.6502, P-F1:0.6655, P-AUPRO:0.9789
+cashew: I-Auroc:0.9808, I-AP:0.9912, I-F1:0.9515, P-AUROC:0.9559, P-AP:0.6140, P-F1:0.6054, P-AUPRO:0.9127
+chewinggum: I-Auroc:0.9956, I-AP:0.9979, I-F1:0.9796, P-AUROC:0.9909, P-AP:0.6770, P-F1:0.6807, P-AUPRO:0.8852
+fryum: I-Auroc:0.9866, I-AP:0.9935, I-F1:0.9561, P-AUROC:0.9645, P-AP:0.5095, P-F1:0.5276, P-AUPRO:0.9395
+macaroni1: I-Auroc:0.9767, I-AP:0.9729, I-F1:0.9412, P-AUROC:0.9961, P-AP:0.3136, P-F1:0.3903, P-AUPRO:0.9662
+macaroni2: I-Auroc:0.9464, I-AP:0.9442, I-F1:0.8879, P-AUROC:0.9970, P-AP:0.2349, P-F1:0.3508, P-AUPRO:0.9856
+pcb1: I-Auroc:0.9885, I-AP:0.9875, I-F1:0.9604, P-AUROC:0.9942, P-AP:0.8661, P-F1:0.7952, P-AUPRO:0.9474
+pcb2: I-Auroc:0.9892, I-AP:0.9871, I-F1:0.9700, P-AUROC:0.9778, P-AP:0.4510, P-F1:0.5084, P-AUPRO:0.9090
+pcb3: I-Auroc:0.9882, I-AP:0.9888, I-F1:0.9552, P-AUROC:0.9828, P-AP:0.4251, P-F1:0.4685, P-AUPRO:0.9424
+pcb4: I-Auroc:0.9963, I-AP:0.9959, I-F1:0.9802, P-AUROC:0.9872, P-AP:0.5090, P-F1:0.5419, P-AUPRO:0.9433
+pipe_fryum: I-Auroc:0.9888, I-AP:0.9946, I-F1:0.9596, P-AUROC:0.9916, P-AP:0.6336, P-F1:0.6523, P-AUPRO:0.9581
+Mean: I-Auroc:0.9836, I-AP:0.9854, I-F1:0.9530, P-AUROC:0.9856, P-AP:0.5255, P-F1:0.5552, P-AUPRO:0.9431
+iter [5099/10000], loss:0.0426 | elapsed: 51.6m | ETA: 49.6m
+iter [5199/10000], loss:0.0428 | elapsed: 52.5m | ETA: 48.4m
+iter [5299/10000], loss:0.0426 | elapsed: 53.3m | ETA: 47.3m
+iter [5399/10000], loss:0.0426 | elapsed: 54.2m | ETA: 46.2m
+iter [5499/10000], loss:0.0424 | elapsed: 55.1m | ETA: 45.1m
+iter [5599/10000], loss:0.0421 | elapsed: 56.0m | ETA: 44.0m
+iter [5699/10000], loss:0.0422 | elapsed: 56.9m | ETA: 43.0m
+iter [5799/10000], loss:0.0420 | elapsed: 57.8m | ETA: 41.9m
+iter [5899/10000], loss:0.0417 | elapsed: 58.7m | ETA: 40.8m
+iter [5999/10000], loss:0.0418 | elapsed: 59.7m | ETA: 39.8m
+iter [6099/10000], loss:0.0414 | elapsed: 60.6m | ETA: 38.8m
+iter [6199/10000], loss:0.0417 | elapsed: 61.6m | ETA: 37.8m
+iter [6299/10000], loss:0.0417 | elapsed: 62.5m | ETA: 36.7m
+iter [6399/10000], loss:0.0412 | elapsed: 63.4m | ETA: 35.7m
+iter [6499/10000], loss:0.0410 | elapsed: 64.3m | ETA: 34.7m
+iter [6599/10000], loss:0.0410 | elapsed: 65.3m | ETA: 33.7m
+iter [6699/10000], loss:0.0413 | elapsed: 66.3m | ETA: 32.7m
+iter [6799/10000], loss:0.0413 | elapsed: 67.2m | ETA: 31.7m
+iter [6899/10000], loss:0.0411 | elapsed: 68.2m | ETA: 30.7m
+iter [6999/10000], loss:0.0408 | elapsed: 69.2m | ETA: 29.7m
+iter [7099/10000], loss:0.0407 | elapsed: 70.2m | ETA: 28.7m
+iter [7199/10000], loss:0.0404 | elapsed: 71.1m | ETA: 27.7m
+iter [7299/10000], loss:0.0407 | elapsed: 72.1m | ETA: 26.7m
+iter [7399/10000], loss:0.0408 | elapsed: 73.0m | ETA: 25.7m
+iter [7499/10000], loss:0.0407 | elapsed: 74.0m | ETA: 24.7m
+iter [7599/10000], loss:0.0405 | elapsed: 75.0m | ETA: 23.7m
+iter [7699/10000], loss:0.0403 | elapsed: 75.9m | ETA: 22.7m
+iter [7799/10000], loss:0.0402 | elapsed: 76.8m | ETA: 21.7m
+iter [7899/10000], loss:0.0402 | elapsed: 77.7m | ETA: 20.7m
+iter [7999/10000], loss:0.0402 | elapsed: 78.6m | ETA: 19.7m
+iter [8099/10000], loss:0.0401 | elapsed: 79.5m | ETA: 18.7m
+iter [8199/10000], loss:0.0401 | elapsed: 80.4m | ETA: 17.7m
+iter [8299/10000], loss:0.0403 | elapsed: 81.3m | ETA: 16.7m
+iter [8399/10000], loss:0.0398 | elapsed: 82.2m | ETA: 15.7m
+iter [8499/10000], loss:0.0400 | elapsed: 83.2m | ETA: 14.7m
+iter [8599/10000], loss:0.0397 | elapsed: 84.1m | ETA: 13.7m
+iter [8699/10000], loss:0.0399 | elapsed: 85.0m | ETA: 12.7m
+iter [8799/10000], loss:0.0398 | elapsed: 85.9m | ETA: 11.7m
+iter [8899/10000], loss:0.0400 | elapsed: 86.9m | ETA: 10.8m
+iter [8999/10000], loss:0.0397 | elapsed: 87.9m | ETA: 9.8m
+iter [9099/10000], loss:0.0396 | elapsed: 88.8m | ETA: 8.8m
+iter [9199/10000], loss:0.0383 | elapsed: 89.8m | ETA: 7.8m
+iter [9299/10000], loss:0.0395 | elapsed: 90.9m | ETA: 6.8m
+iter [9399/10000], loss:0.0396 | elapsed: 91.8m | ETA: 5.9m
+iter [9499/10000], loss:0.0397 | elapsed: 92.8m | ETA: 4.9m
+iter [9599/10000], loss:0.0396 | elapsed: 93.7m | ETA: 3.9m
+iter [9699/10000], loss:0.0395 | elapsed: 94.6m | ETA: 2.9m
+iter [9799/10000], loss:0.0395 | elapsed: 95.5m | ETA: 2.0m
+iter [9899/10000], loss:0.0396 | elapsed: 96.4m | ETA: 1.0m
+iter [9999/10000], loss:0.0396 | elapsed: 97.3m | ETA: 0.0m
+candle: I-Auroc:0.9831, I-AP:0.9830, I-F1:0.9366, P-AUROC:0.9937, P-AP:0.4295, P-F1:0.4739, P-AUPRO:0.9471
+capsules: I-Auroc:0.9843, I-AP:0.9889, I-F1:0.9703, P-AUROC:0.9961, P-AP:0.6521, P-F1:0.6666, P-AUPRO:0.9773
+cashew: I-Auroc:0.9842, I-AP:0.9931, I-F1:0.9608, P-AUROC:0.9680, P-AP:0.6343, P-F1:0.6188, P-AUPRO:0.9315
+chewinggum: I-Auroc:0.9978, I-AP:0.9989, I-F1:0.9848, P-AUROC:0.9914, P-AP:0.6952, P-F1:0.6881, P-AUPRO:0.8826
+fryum: I-Auroc:0.9898, I-AP:0.9951, I-F1:0.9652, P-AUROC:0.9646, P-AP:0.5060, P-F1:0.5263, P-AUPRO:0.9404
+macaroni1: I-Auroc:0.9785, I-AP:0.9747, I-F1:0.9412, P-AUROC:0.9962, P-AP:0.3180, P-F1:0.3984, P-AUPRO:0.9653
+macaroni2: I-Auroc:0.9551, I-AP:0.9547, I-F1:0.9005, P-AUROC:0.9973, P-AP:0.2384, P-F1:0.3551, P-AUPRO:0.9871
+pcb1: I-Auroc:0.9898, I-AP:0.9895, I-F1:0.9655, P-AUROC:0.9945, P-AP:0.8672, P-F1:0.7981, P-AUPRO:0.9519
+pcb2: I-Auroc:0.9904, I-AP:0.9885, I-F1:0.9703, P-AUROC:0.9805, P-AP:0.4559, P-F1:0.4971, P-AUPRO:0.9061
+pcb3: I-Auroc:0.9900, I-AP:0.9904, I-F1:0.9655, P-AUROC:0.9842, P-AP:0.4084, P-F1:0.4618, P-AUPRO:0.9473
+pcb4: I-Auroc:0.9978, I-AP:0.9977, I-F1:0.9804, P-AUROC:0.9872, P-AP:0.5091, P-F1:0.5330, P-AUPRO:0.9434
+pipe_fryum: I-Auroc:0.9932, I-AP:0.9969, I-F1:0.9700, P-AUROC:0.9921, P-AP:0.6416, P-F1:0.6560, P-AUPRO:0.9606
+Mean: I-Auroc:0.9862, I-AP:0.9876, I-F1:0.9592, P-AUROC:0.9871, P-AP:0.5296, P-F1:0.5561, P-AUPRO:0.9451
+Training completato in 102.88 minuti.
