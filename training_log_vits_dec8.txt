@@ -1,0 +1,155 @@
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/block.py:38: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/calig/deep_learning_project/venv_dinomaly/lib/python3.14/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+cuda:0
+Config: encoder=dinov2reg_vit_small_14 | decoder_blocks=8 | bottleneck=bMlp(drop=0.2) | save_name=visa_vits_dec8
+Parametri totali: 37.44M | Allenabili: 15.38M
+train image number:8659 | num_workers:8
+[Energy] pynvml attivo (single-thread) su NVIDIA GeForce RTX 5070 Ti Laptop GPU | intervallo: 2.0s | fattore CO2: 257.0 gCO2eq/kWh
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/calig/deep_learning_project/dinomaly-ML-project/dinov2/layers/block.py:38: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/calig/deep_learning_project/venv_dinomaly/lib/python3.14/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+iter [99/10000], loss:0.2764 | elapsed: 0.5m | ETA: 45.0m | GPU: 80.7W
+iter [199/10000], loss:0.1042 | elapsed: 0.8m | ETA: 40.3m | GPU: 63.7W
+iter [299/10000], loss:0.0768 | elapsed: 1.2m | ETA: 38.5m | GPU: 71.6W
+iter [399/10000], loss:0.0677 | elapsed: 1.6m | ETA: 37.7m | GPU: 83.6W
+iter [499/10000], loss:0.0633 | elapsed: 1.9m | ETA: 36.8m | GPU: 88.5W
+iter [599/10000], loss:0.0588 | elapsed: 2.3m | ETA: 36.1m | GPU: 85.2W
+iter [699/10000], loss:0.0573 | elapsed: 2.7m | ETA: 35.5m | GPU: 81.0W
+iter [799/10000], loss:0.0566 | elapsed: 3.0m | ETA: 35.0m | GPU: 66.2W
+iter [899/10000], loss:0.0551 | elapsed: 3.4m | ETA: 34.7m | GPU: 92.5W
+iter [999/10000], loss:0.0537 | elapsed: 3.8m | ETA: 34.2m | GPU: 93.8W
+iter [1099/10000], loss:0.0523 | elapsed: 4.2m | ETA: 33.8m | GPU: 85.9W
+iter [1199/10000], loss:0.0520 | elapsed: 4.5m | ETA: 33.3m | GPU: 88.1W
+iter [1299/10000], loss:0.0514 | elapsed: 4.9m | ETA: 32.8m | GPU: 98.4W
+iter [1399/10000], loss:0.0516 | elapsed: 5.3m | ETA: 32.3m | GPU: 89.5W
+iter [1499/10000], loss:0.0510 | elapsed: 5.6m | ETA: 31.9m | GPU: 86.2W
+iter [1599/10000], loss:0.0509 | elapsed: 6.0m | ETA: 31.5m | GPU: 68.3W
+iter [1699/10000], loss:0.0500 | elapsed: 6.4m | ETA: 31.1m | GPU: 93.1W
+iter [1799/10000], loss:0.0504 | elapsed: 6.7m | ETA: 30.7m | GPU: 83.6W
+iter [1899/10000], loss:0.0498 | elapsed: 7.1m | ETA: 30.3m | GPU: 78.1W
+iter [1999/10000], loss:0.0499 | elapsed: 7.5m | ETA: 29.9m | GPU: 89.8W
+iter [2099/10000], loss:0.0496 | elapsed: 7.8m | ETA: 29.5m | GPU: 90.3W
+iter [2199/10000], loss:0.0488 | elapsed: 8.2m | ETA: 29.1m | GPU: 85.1W
+iter [2299/10000], loss:0.0488 | elapsed: 8.6m | ETA: 28.7m | GPU: 91.7W
+iter [2399/10000], loss:0.0486 | elapsed: 8.9m | ETA: 28.3m | GPU: 90.7W
+iter [2499/10000], loss:0.0483 | elapsed: 9.3m | ETA: 27.9m | GPU: 63.0W
+iter [2599/10000], loss:0.0483 | elapsed: 9.7m | ETA: 27.5m | GPU: 81.7W
+iter [2699/10000], loss:0.0481 | elapsed: 10.0m | ETA: 27.1m | GPU: 76.1W
+iter [2799/10000], loss:0.0478 | elapsed: 10.4m | ETA: 26.8m | GPU: 82.1W
+iter [2899/10000], loss:0.0477 | elapsed: 10.8m | ETA: 26.4m | GPU: 75.1W
+iter [2999/10000], loss:0.0473 | elapsed: 11.1m | ETA: 26.0m | GPU: 89.9W
+iter [3099/10000], loss:0.0473 | elapsed: 11.5m | ETA: 25.6m | GPU: 81.3W
+iter [3199/10000], loss:0.0469 | elapsed: 11.9m | ETA: 25.2m | GPU: 96.7W
+iter [3299/10000], loss:0.0465 | elapsed: 12.2m | ETA: 24.9m | GPU: 88.6W
+iter [3399/10000], loss:0.0466 | elapsed: 12.6m | ETA: 24.5m | GPU: 84.0W
+iter [3499/10000], loss:0.0465 | elapsed: 13.0m | ETA: 24.1m | GPU: 88.2W
+iter [3599/10000], loss:0.0462 | elapsed: 13.3m | ETA: 23.7m | GPU: 96.2W
+iter [3699/10000], loss:0.0464 | elapsed: 13.7m | ETA: 23.3m | GPU: 95.5W
+iter [3799/10000], loss:0.0464 | elapsed: 14.0m | ETA: 22.9m | GPU: 62.9W
+iter [3899/10000], loss:0.0460 | elapsed: 14.4m | ETA: 22.5m | GPU: 94.1W
+iter [3999/10000], loss:0.0460 | elapsed: 14.8m | ETA: 22.2m | GPU: 91.5W
+iter [4099/10000], loss:0.0456 | elapsed: 15.1m | ETA: 21.8m | GPU: 93.2W
+iter [4199/10000], loss:0.0450 | elapsed: 15.5m | ETA: 21.4m | GPU: 94.9W
+iter [4299/10000], loss:0.0451 | elapsed: 15.8m | ETA: 21.0m | GPU: 97.1W
+iter [4399/10000], loss:0.0451 | elapsed: 16.2m | ETA: 20.6m | GPU: 100.7W
+iter [4499/10000], loss:0.0451 | elapsed: 16.5m | ETA: 20.2m | GPU: 25.8W
+iter [4599/10000], loss:0.0451 | elapsed: 16.9m | ETA: 19.9m | GPU: 83.3W
+iter [4699/10000], loss:0.0446 | elapsed: 17.3m | ETA: 19.5m | GPU: 61.5W
+iter [4799/10000], loss:0.0446 | elapsed: 17.7m | ETA: 19.1m | GPU: 90.1W
+iter [4899/10000], loss:0.0447 | elapsed: 18.0m | ETA: 18.8m | GPU: 77.9W
+iter [4999/10000], loss:0.0443 | elapsed: 18.4m | ETA: 18.4m | GPU: 93.9W
+candle: I-Auroc:0.9837, I-AP:0.9834, I-F1:0.9447, P-AUROC:0.9924, P-AP:0.4074, P-F1:0.4825, P-AUPRO:0.9393
+capsules: I-Auroc:0.9645, I-AP:0.9777, I-F1:0.9326, P-AUROC:0.9943, P-AP:0.6399, P-F1:0.6550, P-AUPRO:0.9620
+cashew: I-Auroc:0.9840, I-AP:0.9929, I-F1:0.9600, P-AUROC:0.9490, P-AP:0.5749, P-F1:0.5914, P-AUPRO:0.9425
+chewinggum: I-Auroc:0.9832, I-AP:0.9926, I-F1:0.9641, P-AUROC:0.9890, P-AP:0.6529, P-F1:0.6738, P-AUPRO:0.8446
+fryum: I-Auroc:0.9812, I-AP:0.9916, I-F1:0.9495, P-AUROC:0.9555, P-AP:0.4602, P-F1:0.4946, P-AUPRO:0.9253
+macaroni1: I-Auroc:0.9697, I-AP:0.9668, I-F1:0.9275, P-AUROC:0.9927, P-AP:0.3264, P-F1:0.4083, P-AUPRO:0.9512
+macaroni2: I-Auroc:0.9115, I-AP:0.8989, I-F1:0.8879, P-AUROC:0.9943, P-AP:0.2580, P-F1:0.3603, P-AUPRO:0.9715
+pcb1: I-Auroc:0.9783, I-AP:0.9703, I-F1:0.9505, P-AUROC:0.9944, P-AP:0.8655, P-F1:0.7895, P-AUPRO:0.9398
+pcb2: I-Auroc:0.9770, I-AP:0.9713, I-F1:0.9548, P-AUROC:0.9791, P-AP:0.4354, P-F1:0.4966, P-AUPRO:0.8832
+pcb3: I-Auroc:0.9804, I-AP:0.9806, I-F1:0.9500, P-AUROC:0.9828, P-AP:0.4116, P-F1:0.4570, P-AUPRO:0.9309
+pcb4: I-Auroc:0.9928, I-AP:0.9919, I-F1:0.9700, P-AUROC:0.9862, P-AP:0.4937, P-F1:0.5332, P-AUPRO:0.9406
+pipe_fryum: I-Auroc:0.9898, I-AP:0.9950, I-F1:0.9615, P-AUROC:0.9924, P-AP:0.6721, P-F1:0.6698, P-AUPRO:0.9560
+Mean: I-Auroc:0.9747, I-AP:0.9761, I-F1:0.9461, P-AUROC:0.9835, P-AP:0.5165, P-F1:0.5510, P-AUPRO:0.9322
+iter [5099/10000], loss:0.0445 | elapsed: 24.1m | ETA: 23.2m | GPU: 96.1W
+iter [5199/10000], loss:0.0438 | elapsed: 24.5m | ETA: 22.6m | GPU: 96.6W
+iter [5299/10000], loss:0.0441 | elapsed: 24.8m | ETA: 22.0m | GPU: 96.2W
+iter [5399/10000], loss:0.0440 | elapsed: 25.2m | ETA: 21.5m | GPU: 97.6W
+iter [5499/10000], loss:0.0435 | elapsed: 25.5m | ETA: 20.9m | GPU: 87.4W
+iter [5599/10000], loss:0.0435 | elapsed: 25.9m | ETA: 20.4m | GPU: 95.0W
+iter [5699/10000], loss:0.0441 | elapsed: 26.2m | ETA: 19.8m | GPU: 92.4W
+iter [5799/10000], loss:0.0439 | elapsed: 26.6m | ETA: 19.3m | GPU: 90.6W
+iter [5899/10000], loss:0.0438 | elapsed: 27.0m | ETA: 18.7m | GPU: 93.5W
+iter [5999/10000], loss:0.0432 | elapsed: 27.3m | ETA: 18.2m | GPU: 93.8W
+iter [6099/10000], loss:0.0431 | elapsed: 27.7m | ETA: 17.7m | GPU: 99.4W
+iter [6199/10000], loss:0.0433 | elapsed: 28.0m | ETA: 17.2m | GPU: 79.3W
+iter [6299/10000], loss:0.0430 | elapsed: 28.4m | ETA: 16.7m | GPU: 93.4W
+iter [6399/10000], loss:0.0429 | elapsed: 28.7m | ETA: 16.2m | GPU: 86.5W
+iter [6499/10000], loss:0.0420 | elapsed: 29.1m | ETA: 15.7m | GPU: 88.7W
+iter [6599/10000], loss:0.0429 | elapsed: 29.5m | ETA: 15.2m | GPU: 95.1W
+iter [6699/10000], loss:0.0426 | elapsed: 29.8m | ETA: 14.7m | GPU: 95.0W
+iter [6799/10000], loss:0.0425 | elapsed: 30.2m | ETA: 14.2m | GPU: 90.1W
+iter [6899/10000], loss:0.0423 | elapsed: 30.5m | ETA: 13.7m | GPU: 93.9W
+iter [6999/10000], loss:0.0424 | elapsed: 30.9m | ETA: 13.2m | GPU: 94.3W
+iter [7099/10000], loss:0.0419 | elapsed: 31.2m | ETA: 12.8m | GPU: 93.6W
+iter [7199/10000], loss:0.0444 | elapsed: 31.6m | ETA: 12.3m | GPU: 82.4W
+iter [7299/10000], loss:0.0422 | elapsed: 32.0m | ETA: 11.8m | GPU: 98.2W
+iter [7399/10000], loss:0.0421 | elapsed: 32.3m | ETA: 11.4m | GPU: 98.8W
+iter [7499/10000], loss:0.0421 | elapsed: 32.7m | ETA: 10.9m | GPU: 89.2W
+iter [7599/10000], loss:0.0416 | elapsed: 33.1m | ETA: 10.4m | GPU: 74.7W
+iter [7699/10000], loss:0.0420 | elapsed: 33.4m | ETA: 10.0m | GPU: 94.5W
+iter [7799/10000], loss:0.0417 | elapsed: 33.8m | ETA: 9.5m | GPU: 95.7W
+iter [7899/10000], loss:0.0420 | elapsed: 34.1m | ETA: 9.1m | GPU: 99.2W
+iter [7999/10000], loss:0.0416 | elapsed: 34.5m | ETA: 8.6m | GPU: 96.1W
+iter [8099/10000], loss:0.0416 | elapsed: 34.8m | ETA: 8.2m | GPU: 100.5W
+iter [8199/10000], loss:0.0420 | elapsed: 35.2m | ETA: 7.7m | GPU: 94.3W
+iter [8299/10000], loss:0.0422 | elapsed: 35.6m | ETA: 7.3m | GPU: 84.0W
+iter [8399/10000], loss:0.0413 | elapsed: 35.9m | ETA: 6.8m | GPU: 93.4W
+iter [8499/10000], loss:0.0412 | elapsed: 36.3m | ETA: 6.4m | GPU: 94.2W
+iter [8599/10000], loss:0.0415 | elapsed: 36.6m | ETA: 6.0m | GPU: 84.2W
+iter [8699/10000], loss:0.0411 | elapsed: 37.0m | ETA: 5.5m | GPU: 94.6W
+iter [8799/10000], loss:0.0412 | elapsed: 37.3m | ETA: 5.1m | GPU: 89.2W
+iter [8899/10000], loss:0.0414 | elapsed: 37.7m | ETA: 4.7m | GPU: 96.3W
+iter [8999/10000], loss:0.0413 | elapsed: 38.0m | ETA: 4.2m | GPU: 94.9W
+iter [9099/10000], loss:0.0411 | elapsed: 38.4m | ETA: 3.8m | GPU: 92.6W
+iter [9199/10000], loss:0.0408 | elapsed: 38.7m | ETA: 3.4m | GPU: 96.2W
+iter [9299/10000], loss:0.0413 | elapsed: 39.1m | ETA: 2.9m | GPU: 80.4W
+iter [9399/10000], loss:0.0414 | elapsed: 39.5m | ETA: 2.5m | GPU: 91.8W
+iter [9499/10000], loss:0.0415 | elapsed: 39.8m | ETA: 2.1m | GPU: 80.7W
+iter [9599/10000], loss:0.0410 | elapsed: 40.2m | ETA: 1.7m | GPU: 91.0W
+iter [9699/10000], loss:0.0407 | elapsed: 40.5m | ETA: 1.3m | GPU: 82.2W
+iter [9799/10000], loss:0.0410 | elapsed: 40.9m | ETA: 0.8m | GPU: 95.8W
+iter [9899/10000], loss:0.0409 | elapsed: 41.2m | ETA: 0.4m | GPU: 92.8W
+iter [9999/10000], loss:0.0411 | elapsed: 41.6m | ETA: 0.0m | GPU: 95.1W
+candle: I-Auroc:0.9849, I-AP:0.9845, I-F1:0.9453, P-AUROC:0.9924, P-AP:0.3964, P-F1:0.4762, P-AUPRO:0.9382
+capsules: I-Auroc:0.9760, I-AP:0.9846, I-F1:0.9552, P-AUROC:0.9949, P-AP:0.6448, P-F1:0.6561, P-AUPRO:0.9680
+cashew: I-Auroc:0.9864, I-AP:0.9943, I-F1:0.9694, P-AUROC:0.9614, P-AP:0.5992, P-F1:0.6085, P-AUPRO:0.9448
+chewinggum: I-Auroc:0.9830, I-AP:0.9925, I-F1:0.9641, P-AUROC:0.9883, P-AP:0.5734, P-F1:0.6375, P-AUPRO:0.8449
+fryum: I-Auroc:0.9890, I-AP:0.9950, I-F1:0.9700, P-AUROC:0.9550, P-AP:0.4561, P-F1:0.4926, P-AUPRO:0.9288
+macaroni1: I-Auroc:0.9788, I-AP:0.9778, I-F1:0.9314, P-AUROC:0.9939, P-AP:0.3325, P-F1:0.4167, P-AUPRO:0.9568
+macaroni2: I-Auroc:0.9237, I-AP:0.9139, I-F1:0.8909, P-AUROC:0.9952, P-AP:0.2639, P-F1:0.3627, P-AUPRO:0.9768
+pcb1: I-Auroc:0.9826, I-AP:0.9788, I-F1:0.9510, P-AUROC:0.9947, P-AP:0.8704, P-F1:0.7964, P-AUPRO:0.9473
+pcb2: I-Auroc:0.9842, I-AP:0.9816, I-F1:0.9552, P-AUROC:0.9800, P-AP:0.4249, P-F1:0.4945, P-AUPRO:0.8883
+pcb3: I-Auroc:0.9820, I-AP:0.9821, I-F1:0.9552, P-AUROC:0.9837, P-AP:0.3952, P-F1:0.4481, P-AUPRO:0.9317
+pcb4: I-Auroc:0.9946, I-AP:0.9939, I-F1:0.9754, P-AUROC:0.9869, P-AP:0.4956, P-F1:0.5328, P-AUPRO:0.9372
+pipe_fryum: I-Auroc:0.9920, I-AP:0.9961, I-F1:0.9706, P-AUROC:0.9924, P-AP:0.6716, P-F1:0.6721, P-AUPRO:0.9550
+Mean: I-Auroc:0.9798, I-AP:0.9813, I-F1:0.9528, P-AUROC:0.9849, P-AP:0.5103, P-F1:0.5495, P-AUPRO:0.9348
+Training completato in 46.88 minuti.
+========== RIEPILOGO ENERGETICO (GREEN ML) ==========
+Peak VRAM: 4133.3 MB | Iterazioni completate: 10000/10000
+[pynvml GPU - NVIDIA GeForce RTX 5070 Ti Laptop GPU] Totale: 54.21 Wh (Train: 52.24 Wh | Eval: 1.97 Wh)
+[pynvml GPU] Potenza media: 69.4 W (Train: 86.5 W | Eval: 11.1 W | Picco: 113.2 W) | Energia/img train: 1175.32 mJ
+[CO2eq GPU @ 257.0 gCO2eq/kWh] Totale: 13.93 gCO2eq (Solo train: 13.42 gCO2eq) | Campioni NVML: 1050
+[Energy] Report salvato in: ./saved_results/visa_vits_dec8/energy_summary.json
+=====================================================
